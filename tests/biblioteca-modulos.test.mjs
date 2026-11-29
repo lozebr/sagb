@@ -93,3 +93,19 @@ test('monetization cent rounding, mixed cycles and safe arithmetic',()=>{
  s.offers[0].price=Number.MAX_SAFE_INTEGER;s.offers[0].quantity=100;
  assert.throws(()=>mz.calculate(s));
 });
+
+test('monetization unit labels and additive direct costs',()=>{
+ const s=mz.makeScenario('hybrid');s.offers[0].unit='device';s.offers[0].costItems=[{id:'freight',name:'Frete',amount:500},{id:'packing',name:'Embalagem',amount:100}];
+ assert.equal(mz.calculate(s).lines[0].unitCostTotal,26600);assert.equal(mz.calculate(s).direct,1358000);
+ s.offers[0].costItems.push({id:'freight',name:'Duplicado',amount:1});assert.throws(()=>mz.calculate(s));
+});
+test('monetization projection preserves baseline and separates recurring growth and churn',()=>{
+ const s=mz.makeScenario('hybrid');const p={months:3,newContractsBps:1000,churnBps:500,oneOffGrowthBps:1000};
+ const rows=mz.projectMonths(s,p);assert.equal(rows.length,3);assert.equal(rows[0].total,mz.calculate(s).total);assert.equal(rows[1].subscriptions,147);assert.equal(rows[1].mrr,930300);assert.equal(s.offers[2].quantity,100);assert.equal(rows[2].cumulativeRevenue,rows.reduce((sum,x)=>sum+x.total,0));
+ const physical=mz.projectMonths(mz.makeScenario('physical'),p);assert(physical.every(x=>x.mrr===0&&x.arr===0));
+ const zero=mz.projectMonths(s,{...p,months:2,newContractsBps:0,churnBps:10000,oneOffGrowthBps:0});assert.equal(zero[1].mrr,0);
+ assert.throws(()=>mz.projectMonths(s,{...p,months:37}));
+});
+test('monetization install contract is proposal, no migration or operational status',()=>{
+ const m=JSON.parse(readFileSync(root+'/docs/monetization-package.json','utf8'));assert.equal(m.status,'simulation-only');assert(m.notImplemented.includes('migrations'));assert(m.consumerManifestRequired.includes('schema'));
+});

@@ -136,3 +136,7 @@ Estado de ativação único por workspace ativo no App, Sidebar e Configuraçõe
 
 ## 29/11/2026 — LOZE Monetização adaptável
 Protótipo navegável dentro da Biblioteca, separado dos 20 Cores. Tipos físicos/serviços/recorrência, perfis e catálogo dinâmico, cálculos locais e contrato Cloud First documentado. Sem DDL, Auth, gateways ou produção. QA dedicado e Preview isolado; validação humana pendente.
+
+
+## 29/11/2026 — Monetização v0.2
+Evolução do protótipo: unidade de cobrança, componentes de custo, projeção mensal e manifesto candidato. Sem alterações dos cores, banco, produção ou gateway.

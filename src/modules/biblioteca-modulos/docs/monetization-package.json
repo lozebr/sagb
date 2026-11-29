@@ -1,0 +1,72 @@
+{
+  "id": "loze-monetizacao",
+  "version": "0.2.0",
+  "kind": "composition-prototype",
+  "status": "simulation-only",
+  "source": "lozebr/sagb",
+  "cloudFirst": {
+    "targetProject": "loze-products-incubator",
+    "approval": "Hub required",
+    "schema": "consumer-owned; not assigned",
+    "auth": "shared identity + product membership + verified scope",
+    "storage": "consumer namespace if required",
+    "migrations": "not supplied; versioned in consumer after approved design",
+    "dataApi": "no exposure until authorized",
+    "rls": "deny-by-default; signed A/B/C and cross-schema required",
+    "serviceRole": "server only"
+  },
+  "dependencies": {
+    "requiredForOperational": [
+      "billing-subscription-core",
+      "identity-access-core",
+      "metrics-usage-core"
+    ],
+    "conditional": [
+      "feature-flags-core",
+      "rules-engine-core",
+      "settings-preferences-core",
+      "audit-timeline-core",
+      "events-webhooks-core",
+      "connector-core",
+      "entity-registry-core"
+    ],
+    "demo": "none beyond React and pure calculation"
+  },
+  "consumerManifestRequired": [
+    "product",
+    "repository",
+    "owner",
+    "project_ref",
+    "schema",
+    "auth",
+    "scope",
+    "module_version",
+    "source_sha",
+    "migrations_path",
+    "storage_namespace",
+    "dependencies",
+    "stage",
+    "extraction_plan",
+    "rollback",
+    "last_validation"
+  ],
+  "capabilities": [
+    "physical",
+    "service",
+    "recurring",
+    "hybrid",
+    "cost_components",
+    "scenario_projection"
+  ],
+  "notImplemented": [
+    "persistence",
+    "migrations",
+    "real payments",
+    "inventory",
+    "service orders",
+    "usage enforcement",
+    "signed Auth",
+    "QG homologation"
+  ],
+  "rollback": "remove/disable demo UI; no operational data created"
+}

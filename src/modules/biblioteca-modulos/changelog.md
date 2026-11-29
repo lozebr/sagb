@@ -14,3 +14,6 @@ App, Sidebar e Configurações compartilham estado de ativação pelo workspace 
 
 ## 0.3.0 — 29/11/2026
 Central LOZE Monetização como composição protótipo separada do catálogo de Cores. Ofertas físicas/serviços/recorrência, perfis, preços/custos/descontos/ciclos, matriz e limites simulados, cenários e relatório. Dados em memória; nenhuma instalação Supabase, cobrança ou mudança dos Cores.
+
+## 0.3.1 — 29/11/2026
+Monetização v0.2: unidade de cobrança, composição de custo direto por oferta, projeção mensal de até 36 meses com aquisição/churn e crescimento avulso, relatório exportável. Contrato de instalação candidato, sem DDL, sem backend. Cores intactos.
