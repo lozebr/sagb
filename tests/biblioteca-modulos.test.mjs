@@ -84,3 +84,12 @@ test('monetization demo is local and separate from official catalog',()=>{
  assert.equal(cat.modules.length,20);
  assert(readFileSync(root+'/pages/LibraryPage.tsx','utf8').includes('MonetizationDemo'));
 });
+
+test('monetization cent rounding, mixed cycles and safe arithmetic',()=>{
+ const s=mz.makeScenario('custom');
+ s.assumptions={fixed:0,taxBps:0,gatewayBps:0,gatewayFixed:0,transactions:0};
+ s.offers=[{id:'a',name:'Annual',kind:'recurring',price:10000,quantity:1,unitCost:0,cycleMonths:12,discountBps:0},{id:'b',name:'Physical',kind:'physical',price:101,quantity:1,unitCost:0,cycleMonths:1,discountBps:5000}];
+ const r=mz.calculate(s);assert.equal(r.mrr,833);assert.equal(r.physical,51);assert.equal(r.total,884);
+ s.offers[0].price=Number.MAX_SAFE_INTEGER;s.offers[0].quantity=100;
+ assert.throws(()=>mz.calculate(s));
+});

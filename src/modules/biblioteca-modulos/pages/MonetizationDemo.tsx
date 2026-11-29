@@ -25,11 +25,11 @@ export default function MonetizationDemo({onBack}:{onBack:()=>void}){
  const r=calculated.value;
  const recurring=scenario.offers.filter(o=>o.kind==='recurring');
  const present=(k:Kind)=>scenario.offers.some(o=>o.kind===k);
- const replaceProfile=(p:Profile)=>{setProfile(p);const next=makeScenario(p);setScenario(next);setCouponTarget(next.offers[0]?.id??'');setFeatures({});setQuota({});setNotice('');setScale(100);setSaved([]);setCapabilities(['Acesso à funcionalidade principal','Suporte prioritário','Recurso avançado'])};
+ const replaceProfile=(p:Profile)=>{setProfile(p);setSection('overview');const next=makeScenario(p);setScenario(next);setCouponTarget(next.offers[0]?.id??'');setFeatures({});setQuota({});setNotice('');setScale(100);setSaved([]);setCapabilities(['Acesso à funcionalidade principal','Suporte prioritário','Recurso avançado'])};
  const update=(id:string,patch:Partial<Offer>)=>setScenario(old=>({...old,offers:old.offers.map(o=>o.id===id?{...o,...patch}:o)}));
  const assumption=(key:keyof Assumptions,value:number)=>setScenario(old=>({...old,assumptions:{...old.assumptions,[key]:value}}));
  const add=(kind:Kind)=>{const id='new-'+sequence;setSequence(sequence+1);setScenario(old=>({...old,offers:[...old.offers,{id,name:'Nova oferta',kind,price:0,quantity:0,unitCost:0,cycleMonths:1,discountBps:0}]}));setCouponTarget(id)};
- const remove=(id:string)=>{setScenario(old=>({...old,offers:old.offers.filter(o=>o.id!==id)}));if(couponTarget===id)setCouponTarget('')};
+ const remove=(id:string)=>{setScenario(old=>({...old,offers:old.offers.filter(o=>o.id!==id)}));setFeatures(old=>Object.fromEntries(Object.entries(old).filter(([key])=>key!==id)));setQuota(old=>Object.fromEntries(Object.entries(old).filter(([key])=>key!==id)));if(couponTarget===id)setCouponTarget('');if(section==='plans'&&recurring.length===1&&recurring[0].id===id)setSection('offers')};
  const open=(s:Section)=>{setSection(s);setNotice('')};
  const summary=r?[{kind:'physical' as const,value:r.physical,label:'Vendas físicas'},{kind:'service' as const,value:r.service,label:'Serviços avulsos'},{kind:'recurring' as const,value:r.mrr,label:'Receita recorrente'}].filter(x=>present(x.kind)):[];
  const report=()=>{if(!r)return;const payload={mode:'SIMULACAO',currency:'BRL',profile,scenario,result:r,resources:features,limits:quota};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='loze-monetizacao-simulacao.json';a.click();URL.revokeObjectURL(url)};

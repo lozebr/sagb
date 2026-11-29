@@ -19,6 +19,8 @@ export function makeScenario(profile:Profile):Scenario{
 }
 const nonnegative=(x:number)=>Number.isSafeInteger(x)&&x>=0;
 function safeMoney(x:number){if(!Number.isSafeInteger(x)||x<0)throw Error('Valor fora do intervalo suportado');return x}
+// Integer rational arithmetic: half-up rounding per offer, no floating-point money multiplication.
+function roundedRatio(n:bigint,d:bigint){const v=(n+d/2n)/d;if(v>BigInt(Number.MAX_SAFE_INTEGER))throw Error('Valor fora do intervalo suportado');return Number(v)}
 export function calculate(s:Scenario){
  const a=s.assumptions;
  if(!Object.values(a).every(nonnegative)||a.taxBps>10000||a.gatewayBps>10000)throw Error('Premissas inválidas');
@@ -28,18 +30,18 @@ export function calculate(s:Scenario){
   if(ids.has(o.id)||!o.name.trim()||!Object.hasOwn(kinds,o.kind)||![o.price,o.quantity,o.unitCost,o.discountBps].every(nonnegative)||o.discountBps>10000||![1,3,12].includes(o.cycleMonths))throw Error('Oferta inválida');
   ids.add(o.id);
   const cycle=o.kind==='recurring'?o.cycleMonths:1;
-  const revenue=safeMoney(Math.round(o.price*o.quantity*(10000-o.discountBps)/10000/cycle));
+  const revenue=roundedRatio(BigInt(o.price)*BigInt(o.quantity)*BigInt(10000-o.discountBps),10000n*BigInt(cycle));
   // Unit cost is per unit sold or per active subscription per MONTH (including annual subscriptions).
-  const cost=safeMoney(o.unitCost*o.quantity);
+  const cost=roundedRatio(BigInt(o.unitCost)*BigInt(o.quantity),1n);
   direct=safeMoney(direct+cost);
-  if(o.kind==='physical'){physical=safeMoney(physical+revenue);units+=o.quantity}
-  else if(o.kind==='service'){service=safeMoney(service+revenue);jobs+=o.quantity}
-  else{mrr=safeMoney(mrr+revenue);if(o.price>0&&o.discountBps<10000)subscriptions+=o.quantity}
+  if(o.kind==='physical'){physical=safeMoney(physical+revenue);units=safeMoney(units+o.quantity)}
+  else if(o.kind==='service'){service=safeMoney(service+revenue);jobs=safeMoney(jobs+o.quantity)}
+  else{mrr=safeMoney(mrr+revenue);if(o.price>0&&o.discountBps<10000)subscriptions=safeMoney(subscriptions+o.quantity)}
   return {...o,revenue,cost,contribution:revenue-cost};
  });
  const total=safeMoney(physical+service+mrr);
- const tax=safeMoney(Math.round(total*a.taxBps/10000));
- const gateway=safeMoney(Math.round(total*a.gatewayBps/10000)+a.gatewayFixed*a.transactions);
+ const tax=roundedRatio(BigInt(total)*BigInt(a.taxBps),10000n);
+ const gateway=safeMoney(roundedRatio(BigInt(total)*BigInt(a.gatewayBps),10000n)+roundedRatio(BigInt(a.gatewayFixed)*BigInt(a.transactions),1n));
  const expenses=safeMoney(direct+a.fixed+tax+gateway);
  return {lines,physical,service,mrr,arr:safeMoney(mrr*12),total,direct,tax,gateway,expenses,result:total-expenses,margin:total?100*(total-expenses)/total:null,subscriptions,units,jobs};
 }
