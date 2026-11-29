@@ -132,3 +132,7 @@ Solicitação da Direção após mensagem de Supabase não configurado. Entry in
 
 ## 26/11/2026 — Ativação plugável da Biblioteca LOZE
 Estado de ativação único por workspace ativo no App, Sidebar e Configurações; override pontual local, testes de escopo/ordem/guards. Sem alteração de Auth, DB ou produção.
+
+
+## 29/11/2026 — LOZE Monetização adaptável
+Protótipo navegável dentro da Biblioteca, separado dos 20 Cores. Tipos físicos/serviços/recorrência, perfis e catálogo dinâmico, cálculos locais e contrato Cloud First documentado. Sem DDL, Auth, gateways ou produção. QA dedicado e Preview isolado; validação humana pendente.

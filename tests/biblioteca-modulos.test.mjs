@@ -60,3 +60,27 @@ test('native shell uses a single activation context and guards direct render',()
  assert(settings.includes('useModuleActivation()'));
  assert(settings.includes('setEnabled(moduleId,!current)'));
 });
+
+const mz=await import(pathToFileURL(join(dir,'services/monetization.js')));
+test('monetization hybrid separates product, service and recurring revenue',()=>{
+ const s=mz.makeScenario('hybrid'),r=mz.calculate(s);
+ assert.equal(r.physical,1350000);assert.equal(r.service,600000);assert.equal(r.mrr,886000);assert.equal(r.arr,10632000);assert.equal(r.total,2836000);assert.equal(r.subscriptions,140);
+ assert.equal(r.result,r.total-r.expenses);assert.equal(r.direct,1340000);
+});
+test('monetization arbitrary profiles, free and annual contracts, discounts and zero',()=>{
+ assert.equal(mz.calculate(mz.makeScenario('physical')).mrr,0);
+ assert.equal(mz.calculate(mz.makeScenario('service')).mrr,0);
+ const s=mz.makeScenario('recurring');assert.equal(mz.calculate(s).mrr,1970000);
+ s.offers[1].discountBps=10000;assert.equal(mz.calculate(s).mrr,990000);
+ const empty=mz.makeScenario('custom');assert.equal(mz.calculate(empty).margin,null);
+ assert.equal(mz.calculate(mz.scaledScenario(s,'zero',0)).mrr,0);
+ assert.equal(mz.calculate(mz.scaledScenario(s,'double',200)).mrr,1980000);
+ assert.equal(s.offers[2].quantity,100);
+ s.offers[0].quantity=-1;assert.throws(()=>mz.calculate(s));
+});
+test('monetization demo is local and separate from official catalog',()=>{
+ const source=readFileSync(root+'/services/monetization.ts','utf8')+readFileSync(root+'/pages/MonetizationDemo.tsx','utf8');
+ assert(!/fetch\(|localStorage|supabase-js|service_role\s*=/.test(source));
+ assert.equal(cat.modules.length,20);
+ assert(readFileSync(root+'/pages/LibraryPage.tsx','utf8').includes('MonetizationDemo'));
+});

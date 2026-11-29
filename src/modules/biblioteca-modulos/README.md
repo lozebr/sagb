@@ -12,3 +12,6 @@ No PR auxiliar #9, o build Netlify gera `/biblioteca-preview/index.html` com o m
 
 ### Redesign v0.2.0
 UI compartilhada pela área nativa e Preview isolado. Status Implementado (verde), Documentado (âmbar) e Planejado/somente catalogado (cinza); homologação é gate distinto. Laboratórios continuam fixtures em memória com os cores originais. Indicadores e filtros derivados do snapshot. Sem novo backend, pacote ou dependência de rede. Validar visual em desktop/mobile antes do aceite.
+
+### Central LOZE Monetização — demo v0.1
+Composição navegável, não novo Core oficial. Catálogo dinâmico e perfis de comércio, serviços, SaaS, híbrido inspirado na Domusys e personalizado. Cálculos puros em services/monetization.ts, entradas em centavos, periodicidade normalizada, MRR exclusivo da recorrência; projeção de receita não é faturamento/caixa real. Sem backend, dados pessoais, localStorage ou gateway. Troca de perfil reseta demo. Matriz e limites são ilustração sem enforcement. Ver docs/monetization-integration.md. Nenhuma migration criada ou executada. QG/Hub antes de operacionalização.

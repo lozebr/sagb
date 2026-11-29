@@ -11,3 +11,6 @@ Redesign integral: identidade LOZE, hero, indicadores clicáveis, progresso real
 
 ## 0.2.1 — integração plugável
 App, Sidebar e Configurações compartilham estado de ativação pelo workspace ativo; gravação de override pontual e evento comum, sem copiar defaults. Desativação oculta menu e impede renderização nativa. Preferências locais, não autorização. Preview isolado permanece disponível para QA.
+
+## 0.3.0 — 29/11/2026
+Central LOZE Monetização como composição protótipo separada do catálogo de Cores. Ofertas físicas/serviços/recorrência, perfis, preços/custos/descontos/ciclos, matriz e limites simulados, cenários e relatório. Dados em memória; nenhuma instalação Supabase, cobrança ou mudança dos Cores.
