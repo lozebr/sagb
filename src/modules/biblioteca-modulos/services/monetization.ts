@@ -27,7 +27,7 @@ function roundedRatio(n:bigint,d:bigint){const v=(n+d/2n)/d;if(v>BigInt(Number.M
 export function calculate(s:Scenario){
  const a=s.assumptions;
  if(!Object.values(a).every(nonnegative)||a.taxBps>10000||a.gatewayBps>10000)throw Error('Premissas inválidas');
- let physical=0,service=0,mrr=0,direct=0,subscriptions=0,units=0,jobs=0;
+ let physical=0,service=0,mrr=0,direct=0,subscriptions=0,physicalUnits=0,jobs=0;
  const ids=new Set<string>();
  const lines=s.offers.map(o=>{
   if(ids.has(o.id)||!o.name.trim()||!Object.hasOwn(kinds,o.kind)||![o.price,o.quantity,o.unitCost,o.discountBps].every(nonnegative)||o.discountBps>10000||![1,3,12].includes(o.cycleMonths))throw Error('Oferta inválida');
@@ -40,7 +40,7 @@ export function calculate(s:Scenario){
   const unitCostTotal=(o.costItems??[]).reduce((sum,c)=>{if(!c.name.trim()||!c.id||costIds.has(c.id)||!nonnegative(c.amount))throw Error('Componente de custo inválido');costIds.add(c.id);return safeMoney(sum+c.amount)},o.unitCost);
   const cost=roundedRatio(BigInt(unitCostTotal)*BigInt(o.quantity),1n);
   direct=safeMoney(direct+cost);
-  if(o.kind==='physical'){physical=safeMoney(physical+revenue);units=safeMoney(units+o.quantity)}
+  if(o.kind==='physical'){physical=safeMoney(physical+revenue);physicalUnits=safeMoney(physicalUnits+o.quantity)}
   else if(o.kind==='service'){service=safeMoney(service+revenue);jobs=safeMoney(jobs+o.quantity)}
   else{mrr=safeMoney(mrr+revenue);if(o.price>0&&o.discountBps<10000)subscriptions=safeMoney(subscriptions+o.quantity)}
   return {...o,unitCostTotal,revenue,cost,contribution:revenue-cost};
@@ -49,7 +49,7 @@ export function calculate(s:Scenario){
  const tax=roundedRatio(BigInt(total)*BigInt(a.taxBps),10000n);
  const gateway=safeMoney(roundedRatio(BigInt(total)*BigInt(a.gatewayBps),10000n)+roundedRatio(BigInt(a.gatewayFixed)*BigInt(a.transactions),1n));
  const expenses=safeMoney(direct+a.fixed+tax+gateway);
- return {lines,physical,service,mrr,arr:safeMoney(mrr*12),total,direct,tax,gateway,expenses,result:total-expenses,margin:total?100*(total-expenses)/total:null,subscriptions,units,jobs};
+ return {lines,physical,service,mrr,arr:safeMoney(mrr*12),total,direct,tax,gateway,expenses,result:total-expenses,margin:total?100*(total-expenses)/total:null,subscriptions,units:physicalUnits,jobs};
 }
 export function scaledScenario(s:Scenario,name:string,volumePercent:number):Scenario{
  if(!nonnegative(volumePercent)||volumePercent>1000)throw Error('Escala inválida');
