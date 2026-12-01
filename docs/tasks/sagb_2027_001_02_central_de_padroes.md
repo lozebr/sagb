@@ -1,4 +1,6 @@
 # SAGB-2027-001.02 — Preservação e evolução da Central de Padrões
+
+> **HISTÓRICO — missão transferida em 01/12/2026.** Não executar nesta branch. Fonte vigente: https://github.com/lozebr/sagb-2027/blob/main/docs/tasks/sagb_2027_001_02_central_de_padroes.md (missão geral V2.4). Conteúdo abaixo preservado para memória e proveniência.
 **Responsável:** Zico Padron (manifesto verificado). **Coordenação:** Pierre/Zalu; Pietro Carboni valida autoridade normativa. **Prioridade:** 02, contrato mínimo para Helen em paralelo.
 **Data:** 01/12/2026. **Missão-mãe:** https://github.com/lozebr/sagb/blob/feat/sagb-2027-foundation/docs/tasks/sagb_2027_001.md (V2.3). **Estado:** preparada para encaminhamento; novo repositório privado ratificado pela Direção em 01/12/2026; implementação da nova fundação condicionada à criação e verificação de acesso/ambiente por Pierre. Não implementar fundação na branch documental anterior. Levantamento, desenho e alinhamento read-only podem começar sem a criação do repositório. Sem migração operacional, alterações de IAM/schema/infra compartilhada, produção, merge, gasto ou chamadas externas não autorizadas. Trabalhar em fatias, registrar evidências e impedimentos, não declarar mock como real. Preservar dados, histórico, IDs, contratos e documentos.
 
