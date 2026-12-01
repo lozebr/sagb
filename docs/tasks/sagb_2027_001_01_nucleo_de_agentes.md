@@ -1,4 +1,6 @@
 # SAGB-2027-001.01 — Reconstrução e operacionalização individual do Núcleo de Agentes
+
+> **HISTÓRICO — missão transferida em 01/12/2026.** Não executar nesta branch. Fonte vigente: https://github.com/lozebr/sagb-2027/blob/main/docs/tasks/sagb_2027_001_01_nucleo_de_agentes.md (missão geral V2.4). Conteúdo abaixo preservado para memória e proveniência.
 **Responsável:** Helen Dravet (manifesto verificado). **Coordenação:** Pierre Zanulli / Zalu. **Prioridade:** 01 — primeira entrega funcional da nova geração.
 **Data:** 01/12/2026. **Missão-mãe:** https://github.com/lozebr/sagb/blob/feat/sagb-2027-foundation/docs/tasks/sagb_2027_001.md (V2.3). **Estado:** preparada para encaminhamento; novo repositório privado ratificado pela Direção em 01/12/2026; implementação da nova fundação condicionada à criação e verificação de acesso/ambiente por Pierre. Não implementar fundação na branch documental anterior. Levantamento, desenho e alinhamento read-only podem começar sem a criação do repositório. Sem migração operacional, alterações de IAM/schema/infra compartilhada, produção, merge, gasto ou chamadas externas não autorizadas. Trabalhar em fatias, registrar evidências e impedimentos, não declarar mock como real. Preservar dados, histórico, IDs, contratos e documentos.
 
